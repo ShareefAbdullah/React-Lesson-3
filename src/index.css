@@ -1,13 +1,98 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+  font-family: "Miranda Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+hr {
+  color: white;
+}
+
+img {
+  display: block;
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  width: 200px;
+  height: 55px;
+  font-size: 24px;
+  border: none;
+  border-radius: 5px;
+}
+
+footer {
+  color: grey;
+}
+
+.App {
+  height: 100vh;
+  min-height: 850px;
+  width: 770px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.header, .footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.top-list, .bottom-list {
+  width: 300px;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.top-list > li > a {
+  color: darkblue;
+  font-size: 24px;
+}
+
+.number {
+  color: #F27C0F;
+  font-size: 288px;
+  text-align: center;
+  margin: 10px;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.btn-container > button:first-child {
+  color: white;
+  background-color: darkblue;
+}
+
+.btn-container > button:nth-child(2) {
+  color: white;
+  background-color: #F27C0F;
+}
+
+.bottom-list > li > a {
+  color: grey;
+}
+
+.footer-logo {
+  width: 100px;
 }
