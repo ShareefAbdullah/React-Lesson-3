@@ -1,30 +1,36 @@
-import React, { useState } from "react";
+import React from "react";
+import {useDispatch, useSelector} from "react-redux";
 
 export const Main = () => {
-    const [counter, setCounter] = useState(0);
+    const counter = useSelector((state) => state);
 
-    const plus = () => {
-        setCounter(counter + 3);
+    const dispatch = useDispatch();
+
+    const handlePlus = () => {
+        dispatch({
+            type: "plus"
+        });
     }
 
-    const minus = () => {
-        if (counter > 1) {
-            setCounter(counter - 2);
-        }
+    const handleMinus = () => {
+        dispatch({
+            type: "minus"
+        });
     }
 
-    const reset = () => {
-        setCounter(0);
-        console.log(counter);
+    const handleReset = () => {
+        dispatch({
+            type: "reset"
+        });
     }
-
+   
     return (
         <main className="main">
             <p className="number">{counter}</p>
             <div className="btn-container">
-                <button className="add" onClick={plus}>Увеличить</button>
-                <button className="subtract" onClick={minus}>Уменьшить</button>
-                <button className="reset" onClick={reset}>Сбросить</button>
+                <button className="add" onClick={handlePlus}>Увеличить</button>
+                <button className="subtract" onClick={handleMinus}>Уменьшить</button>
+                <button className="reset" onClick={handleReset}>Сбросить</button>
             </div>
         </main>
     )
