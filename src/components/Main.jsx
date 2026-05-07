@@ -1,5 +1,6 @@
 import React from "react";
 import {useDispatch, useSelector} from "react-redux";
+import { MinusOne, PlusOne, ResetCounter } from "../actions";
 
 export const Main = () => {
     const counter = useSelector((state) => state);
@@ -7,21 +8,15 @@ export const Main = () => {
     const dispatch = useDispatch();
 
     const handlePlus = () => {
-        dispatch({
-            type: "plus"
-        });
+        dispatch(PlusOne());
     }
 
     const handleMinus = () => {
-        dispatch({
-            type: "minus"
-        });
+        dispatch(MinusOne());
     }
 
     const handleReset = () => {
-        dispatch({
-            type: "reset"
-        });
+        dispatch(ResetCounter());
     }
    
     return (

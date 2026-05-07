@@ -6,20 +6,20 @@ import {Provider} from "react-redux";
 import {createStore} from "redux";
 
 const reducer = (state = 0, action) => {
+  switch (action.type) {
+    case "plus":
+      return state + 1;
 
-  if (action.type === "plus") {
-    return state + 1;
+    case "minus":
+       return state > 0 ? state - 1 : 0;
+
+    case "reset": 
+      return 0;
+
+    default: 
+      return state;
+  
   }
-
-  if (action.type === "minus" && state !== 0) {
-    return state - 1;
-  }
-
-  if (action.type === "reset") {
-    return 0;
-  }
-
-  return state;
 }
 
 const store = createStore(reducer);
