@@ -5,7 +5,9 @@ import App from './components/App';
 import {Provider} from "react-redux";
 import {createStore} from "redux";
 
-const reducer = (state = 0, action) => {
+const initialState = 0;
+
+const reducer = (state = initialState, action) => {
   switch (action.type) {
     case "plus":
       return state + 1;
@@ -14,7 +16,7 @@ const reducer = (state = 0, action) => {
        return state > 0 ? state - 1 : 0;
 
     case "reset": 
-      return 0;
+      return initialState;
 
     default: 
       return state;
@@ -22,7 +24,13 @@ const reducer = (state = 0, action) => {
   }
 }
 
-const store = createStore(reducer);
+const preloadedState = JSON.parse(localStorage.getItem("counter"));
+
+const store = createStore(reducer, preloadedState ? preloadedState : initialState);
+
+store.subscribe(() => {
+  localStorage.setItem("counter", store.getState());
+});
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
